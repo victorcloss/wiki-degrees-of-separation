@@ -71,20 +71,11 @@ class WikipediaCrawler:
         sys.exit(0)
     
     def update_session_headers(self):
-        user_agents = [
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0'
-        ]
-        
+        # A Wikimedia pede um User-Agent que identifique o bot e como entrar em contato:
+        # https://meta.wikimedia.org/wiki/User-Agent_policy
         self.session.headers.update({
-            'User-Agent': random.choice(user_agents),
-            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-            'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8',
-            'Accept-Encoding': 'gzip, deflate, br',
-            'DNT': '1',
-            'Connection': 'keep-alive',
-            'Upgrade-Insecure-Requests': '1'
+            'User-Agent': 'wiki-degrees-of-separation/1.0 (student project; https://github.com/victorcloss/wiki-degrees-of-separation) python-requests',
+            'Accept-Language': 'pt-BR,pt;q=0.9',
         })
     
     def make_request(self, url, max_retries=3):
